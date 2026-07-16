@@ -1,0 +1,7 @@
+name: api-gateway-app
+
+services:
+  java-spring-app:
+    build: .
+    ports:
+      - "8082:8082"

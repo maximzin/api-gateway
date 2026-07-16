@@ -1,3 +1,29 @@
 spring:
   application:
     name: api-gateway
+
+  ### API Gateway config
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: flow-manager
+              uri: lb://flow-manager
+              predicates:
+                - Path=/conversion/**
+              filters:
+                - PrefixPath=/api/v1
+
+### Eureka config
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+server:
+  port: 8082
+
+logging:
+  charset:
+    console: UTF-8
