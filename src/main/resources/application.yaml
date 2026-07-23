@@ -11,18 +11,22 @@ spring:
             - id: flow-manager
               uri: lb://flow-manager
               predicates:
-                - Path=/conversion/**
+                - Path=/api/conversion/**
               filters:
-                - PrefixPath=/api/v1
+                - RewritePath=/api/(?<segment>.*), /api/v1/$\{segment}
 
-### Eureka config
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:8761/eureka/
-
-server:
-  port: 8082
+  ### Security config
+  security:
+    oauth2:
+      client:
+        provider:
+          keycloak:
+            user-name-attribute: preferred_username
+        registration:
+          keycloak:
+            client-id: api-gateway
+            authorization-grant-type: authorization_code
+            scope: openid,profile,email
 
 logging:
   charset:

@@ -1,0 +1,24 @@
+spring:
+
+  ### Security config
+  security:
+    oauth2:
+      client:
+        provider:
+          keycloak:
+            issuer-uri: ${OAUTH2_CLIENT_PROVIDER_KEYCLOAK_ISSUER_URI}
+        registration:
+          keycloak:
+            client-secret: ${OAUTH2_CLIENT_REGISTRATION_SECRET}
+      resourceserver:
+        jwt:
+          issuer-uri: ${OAUTH2_RESOURCE_SERVER_JWT_ISSUER_URI}
+
+### Eureka config
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL}
+
+server:
+  port: ${SERVER_PORT}
