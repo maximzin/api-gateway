@@ -3,13 +3,13 @@ name: api-gateway-app
 services:
 
   ### Java Spring
-  java-spring-app:
-    build: .
-    ports:
-      - "8082:8082"
-    depends_on:
-      keycloak:
-        condition: service_healthy
+#  java-spring-app:
+#    build: .
+#    ports:
+#      - "8082:8082"
+#    depends_on:
+#      keycloak:
+#        condition: service_healthy
 
   ### Postgres
   postgres:
@@ -20,7 +20,7 @@ services:
       POSTGRES_USER: keycloak
       POSTGRES_PASSWORD: keycloak
     ports:
-      - "5435:5432"
+      - "5436:5432"
     volumes:
       - pg_data:/var/lib/postgresql/data
     healthcheck:

@@ -515,6 +515,44 @@
       },
       "notBefore": 0,
       "groups": []
+    },
+    {
+      "username": "user_free",
+      "email": "free@example.com",
+      "firstName": "Free",
+      "lastName": "User",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-summer-course",
+        "ROLE_USER"
+      ]
+    },
+    {
+      "username": "user_paid",
+      "email": "paid@example.com",
+      "firstName": "Paid",
+      "lastName": "User",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-summer-course",
+        "ROLE_USER"
+      ]
     }
   ],
   "scopeMappings": [
