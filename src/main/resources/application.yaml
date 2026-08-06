@@ -14,6 +14,7 @@ spring:
                 - Path=/api/conversion/**
               filters:
                 - RewritePath=/api/(?<segment>.*), /api/v1/$\{segment}
+                - UserLoginHeader
 
   ### Security config
   security:
@@ -31,3 +32,5 @@ spring:
 logging:
   charset:
     console: UTF-8
+  level:
+    com.zinoviev.apiGateway.filter: DEBUG
