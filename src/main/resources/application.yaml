@@ -1,3 +1,36 @@
 spring:
   application:
     name: api-gateway
+
+  ### API Gateway config
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: flow-manager
+              uri: lb://flow-manager
+              predicates:
+                - Path=/api/conversion/**
+              filters:
+                - RewritePath=/api/(?<segment>.*), /api/v1/$\{segment}
+                - UserLoginHeader
+
+  ### Security config
+  security:
+    oauth2:
+      client:
+        provider:
+          keycloak:
+            user-name-attribute: preferred_username
+        registration:
+          keycloak:
+            client-id: api-gateway
+            authorization-grant-type: authorization_code
+            scope: openid,profile,email
+
+logging:
+  charset:
+    console: UTF-8
+  level:
+    com.zinoviev.apiGateway.filter: DEBUG
